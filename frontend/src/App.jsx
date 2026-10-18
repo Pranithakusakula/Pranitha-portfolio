@@ -130,32 +130,34 @@ function App() {
         </p>
 
         <div className="contact-links">
-          {/* Replace with your actual email */}
-          <a href="mailto:YOUR_EMAIL">Email</a>
+          {/* Email */}
+          <a href="mailto:kusakulapranitha@gmail.com">
+            Email
+          </a>
 
-          {/* Replace with your actual LinkedIn profile */}
+          {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/in/YOUR_PROFILE"
+            href="https://www.linkedin.com/in/pranithakusakula"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             LinkedIn
           </a>
 
-          {/* Replace with your actual GitHub profile */}
+          {/* GitHub */}
           <a
-            href="https://github.com/YOUR_USERNAME"
+            href="https://github.com/Pranithakusakula"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             GitHub
           </a>
 
-          {/* Your Google Drive Resume */}
+          {/* Resume */}
           <a
             href="https://drive.google.com/file/d/1vICnNXp_eLW9979_NAp1rFwDkN4rIcwl/view?usp=sharing"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Resume
           </a>
