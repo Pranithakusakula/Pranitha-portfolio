@@ -12,3 +12,8 @@ __pycache__/
 
 # Uploaded files and generated data
 storage/
+# Local test files
+sample.pdf
+sample.docx
+fake.pdf
+test.txt
