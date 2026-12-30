@@ -39,3 +39,16 @@ def test_delete_document():
     doc_id = upload("delete_me.txt", b"bye").json()["id"]
     assert client.delete(f"{BASE}/{doc_id}").status_code == 204
     assert client.get(f"{BASE}/{doc_id}").status_code == 404
+
+def test_reject_oversized_file():
+    big = b"a" * (10 * 1024 * 1024 + 1)
+    r = upload("big.txt", big)
+    assert r.status_code == 413
+
+def test_processing_failure():
+    r = upload("corrupt.docx", b"PK\x03\x04not-a-real-docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+    assert r.status_code == 201, r.text
+    doc_id = r.json()["id"]
+    status = client.get(f"{BASE}/{doc_id}")
+    assert status.json()["status"] == "failed"
+    assert client.get(f"{BASE}/{doc_id}/content").status_code == 409
